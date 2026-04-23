@@ -1,0 +1,327 @@
+---
+const hours = [
+  { jour: 'Lundi', h: '7 h 30 — 15 h 00' },
+  { jour: 'Mardi', h: '7 h 30 — 15 h 00' },
+  { jour: 'Mercredi', h: '7 h 30 — 15 h 00' },
+  { jour: 'Jeudi', h: '7 h 30 — 15 h 00' },
+  { jour: 'Vendredi', h: '7 h 30 — 15 h 00' },
+  { jour: 'Samedi', h: 'Fermé', closed: true },
+  { jour: 'Dimanche', h: 'Fermé', closed: true },
+];
+---
+
+<section class="visit" id="visite" aria-labelledby="visit-title">
+  <div class="wrap visit-inner">
+    <div class="visit-left">
+      <span class="eyebrow reveal">Nous rendre visite</span>
+      <h2 id="visit-title" class="reveal" data-delay="1">
+        À deux pas de <em>Sans-Souci</em>.
+      </h2>
+      <p class="reveal" data-delay="2">
+        Rue André Philip, dans le 3e, entre la Part-Dieu et Sans-Souci.
+        Poussez la porte dès 7 h 30 pour le petit-déj, ou passez à midi pour un bol.
+      </p>
+
+      <div class="address-block reveal" data-delay="2">
+        <div class="addr-line">
+          <span class="addr-k">Adresse</span>
+          <span class="addr-v">
+            327 rue André Philip<br />
+            69003 Lyon
+          </span>
+        </div>
+        <div class="addr-line">
+          <span class="addr-k">Téléphone</span>
+          <a class="addr-v addr-link" href="tel:+33987110253">09 87 11 02 53</a>
+        </div>
+        <div class="addr-line">
+          <span class="addr-k">Métro</span>
+          <span class="addr-v">D · Sans Souci<br/>B · Part-Dieu</span>
+        </div>
+        <div class="addr-line">
+          <span class="addr-k">Tram</span>
+          <span class="addr-v">T1 · Thiers — Lafayette</span>
+        </div>
+      </div>
+
+      <div class="cta-stack reveal" data-delay="3">
+        <a href="tel:+33987110253" class="btn btn-primary">
+          Appeler la boutique
+        </a>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=327+rue+André+Philip+69003+Lyon"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-ghost"
+        >
+          Ouvrir dans Maps
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="visit-right">
+      <div class="hours-card reveal" data-delay="2">
+        <h3>Horaires d'ouverture</h3>
+        <ul>
+          {hours.map(({ jour, h, closed }) => (
+            <li class:list={[closed && 'closed']}>
+              <span>{jour}</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="note">
+          <span aria-hidden="true">★</span>
+          Petit-déj dès 7 h 30, service du midi jusqu'à 15 h. Pour les groupes (6+), un coup de fil la veille nous aide à préparer comme il faut.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap map-wrap">
+    <div class="map-card reveal" data-delay="3">
+      <iframe
+        title="Plan — KOMBO, 327 rue André Philip, Lyon 3e"
+        src="https://www.google.com/maps?q=327+rue+André+Philip,+69003+Lyon&hl=fr&z=18&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+      <a
+        class="map-label"
+        href="https://www.google.com/maps/search/?api=1&query=327+rue+André+Philip+69003+Lyon"
+        target="_blank"
+        rel="noopener"
+        aria-label="Ouvrir l'itinéraire dans Google Maps"
+      >
+        <span>Itinéraire</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 17L17 7M17 7H8M17 7v9" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    padding-block: var(--space-section);
+  }
+
+  .visit-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 6rem);
+    align-items: start;
+  }
+
+  .visit-left h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    line-height: 1;
+    margin-top: 1rem;
+  }
+  .visit-left h2 em {
+    font-style: italic;
+    color: var(--gold-deep);
+  }
+
+  .visit-left > p {
+    margin-top: 1.5rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: var(--text-lg);
+    color: var(--ink-soft);
+    max-width: 44ch;
+  }
+
+  .address-block {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem 2rem;
+  }
+
+  .addr-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .addr-k {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 500;
+  }
+  .addr-v {
+    font-family: 'Fraunces', serif;
+    font-size: var(--text-lg);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .addr-link {
+    transition: color var(--dur-fast) var(--ease-out-expo);
+  }
+  .addr-link:hover {
+    color: var(--gold-deep);
+  }
+
+  .cta-stack {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: all var(--dur-fast) var(--ease-out-expo);
+  }
+  .btn-primary { background: var(--forest); color: var(--gold-vivid); }
+  .btn-primary:hover { background: var(--gold-vivid); color: var(--forest-deep); transform: translateY(-2px); }
+  .btn-ghost { border-color: var(--forest); color: var(--forest); }
+  .btn-ghost:hover { background: var(--forest); color: var(--gold-vivid); transform: translateY(-2px); }
+
+  .hours-card {
+    background: var(--ivory);
+    border: 1px solid var(--rule);
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hours-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--forest), var(--gold-vivid), var(--forest));
+  }
+
+  .hours-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: var(--text-xl);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    color: var(--forest);
+  }
+
+  .hours-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .hours-card li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed var(--rule);
+    font-size: 0.95rem;
+  }
+  .hours-card li:last-child { border-bottom: 0; }
+  .hours-card li > span:first-child {
+    font-family: 'Fraunces', serif;
+    color: var(--ink);
+  }
+  .hours-card li > span:last-child {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+  .hours-card li.closed > span:last-child {
+    color: var(--rust);
+    font-style: italic;
+  }
+
+  .note {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    line-height: 1.55;
+  }
+  .note span[aria-hidden] {
+    color: var(--gold-deep);
+    margin-right: 0.4rem;
+    font-style: normal;
+  }
+
+  .map-wrap {
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+    display: flex;
+    justify-content: center;
+  }
+
+  .map-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 1100px;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--rule);
+    background: var(--ivory-deep);
+    margin-inline: auto;
+  }
+
+  @media (max-width: 640px) {
+    .map-card { aspect-ratio: 4 / 3; }
+  }
+
+  .map-card iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    filter: saturate(0.88) contrast(0.96);
+  }
+
+  .map-label {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    background: var(--forest);
+    color: var(--gold-vivid);
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    transition: background var(--dur-fast) var(--ease-out-expo), color var(--dur-fast) var(--ease-out-expo), transform var(--dur-fast) var(--ease-out-expo);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  .map-label:hover {
+    background: var(--gold-vivid);
+    color: var(--forest-deep);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 860px) {
+    .visit-inner { grid-template-columns: 1fr; }
+    .address-block { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 460px) {
+    .address-block { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="KOMBO — Mentions légales" description="Mentions légales du site KOMBO, cantine fraîcheur rue André Philip à Lyon.">
+  <Header />
+  <main id="contenu" class="page">
+    <div class="wrap">
+      <span class="eyebrow">Informations légales</span>
+      <h1>Mentions légales</h1>
+
+      <section>
+        <h2>Éditeur</h2>
+        <p>
+          <strong>KOMBO</strong><br />
+          327 rue André Philip, 69003 Lyon<br />
+          Téléphone&nbsp;: <a href="tel:+33987110253">09 87 11 02 53</a><br />
+          SIREN 941 694 598
+        </p>
+      </section>
+
+      <section>
+        <h2>Hébergement</h2>
+        <p>
+          Vercel Inc.<br />
+          340 S Lemon Ave #4133, Walnut, CA 91789, USA<br />
+          <a href="https://vercel.com">vercel.com</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Propriété intellectuelle</h2>
+        <p>
+          L'ensemble des contenus présents sur ce site (textes, visuels, identité graphique) sont la propriété de KOMBO, sauf mention contraire. Toute reproduction sans autorisation écrite est interdite.
+        </p>
+      </section>
+
+      <section>
+        <h2>Données personnelles</h2>
+        <p>
+          Ce site ne collecte aucune donnée personnelle à l'exception des informations nécessaires à l'envoi d'un message depuis le formulaire de contact, le cas échéant. Aucun cookie de suivi tiers n'est déposé.
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page {
+    padding-top: clamp(7rem, 5rem + 5vw, 9rem);
+    padding-bottom: var(--space-section);
+  }
+  .page h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+    color: var(--forest);
+  }
+  .page section {
+    margin-bottom: 2.5rem;
+    max-width: 680px;
+  }
+  .page h2 {
+    font-family: 'Fraunces', serif;
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--gold-deep);
+    margin-bottom: 0.75rem;
+  }
+  .page p {
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .page a {
+    color: var(--forest);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .page a:hover {
+    color: var(--gold-deep);
+  }
+</style>

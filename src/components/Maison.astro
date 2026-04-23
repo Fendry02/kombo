@@ -1,0 +1,266 @@
+---
+const piliers = [
+  {
+    tag: 'Fraîcheur',
+    text: "Tout est préparé le matin même. Ce que vous voyez sur l'ardoise change au fil de la semaine.",
+  },
+  {
+    tag: 'Artisanat',
+    text: "Pain d'un boulanger du 3e, légumes du marché de la Part-Dieu, herbes du potager de la cuisine.",
+  },
+  {
+    tag: 'Pressés, pas bâclés',
+    text: "Parce que midi dure 45 minutes. On a pensé la carte pour que manger vite ne rime pas avec manger mal.",
+  },
+];
+---
+
+<section class="maison" id="maison" aria-labelledby="maison-title">
+  <div class="wrap maison-inner">
+    <div class="maison-text">
+      <span class="eyebrow reveal">La maison</span>
+      <h2 id="maison-title" class="reveal" data-delay="1">
+        Une cantine <em>de quartier</em>, au rythme de la Part-Dieu.
+      </h2>
+      <p class="lede reveal" data-delay="2">
+        KOMBO, c'est une adresse née rue André Philip en 2025. Une envie simple&nbsp;:
+        proposer aux Lyonnais pressés un déjeuner qui tienne la route, sans renoncer à
+        la qualité ni à la gourmandise.
+      </p>
+      <p class="reveal" data-delay="2">
+        Deux ardoises à l'entrée, un comptoir ouvert sur la cuisine, le bruit des couteaux
+        qui ciselent les herbes. On compose, on assemble, on emporte — ou on reste quelques
+        minutes sur les tables en bois près de la vitrine.
+      </p>
+    </div>
+
+    <div class="maison-visual reveal" data-delay="2" aria-hidden="true">
+      <div class="ticket">
+        <div class="ticket-head">
+          <span class="ticket-title">KOMBO</span>
+          <span class="ticket-sub">Ticket n°042</span>
+        </div>
+        <hr class="ticket-rule"/>
+        <ul class="ticket-list">
+          <li><span>1×</span> Kombo Saumon <em>12,90</em></li>
+          <li><span>1×</span> Tartelette citron <em>3,50</em></li>
+          <li><span>1×</span> Infusion menthe <em>2,50</em></li>
+        </ul>
+        <hr class="ticket-rule"/>
+        <div class="ticket-total"><span>Total</span><strong>18,90 €</strong></div>
+        <div class="ticket-thanks">Merci d'être passé !</div>
+      </div>
+    </div>
+
+    <ul class="piliers" role="list">
+      {piliers.map((p, i) => (
+        <li class="pilier reveal" data-delay={(i % 3) + 2}>
+          <span class="pilier-tag">{p.tag}</span>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .maison {
+    padding-block: var(--space-section);
+    position: relative;
+  }
+
+  .maison-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 6rem);
+    align-items: start;
+  }
+
+  .maison-text h2 {
+    margin-top: 1rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .maison-text h2 em {
+    font-style: italic;
+    color: var(--gold-deep);
+  }
+
+  .lede {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: var(--text-lg);
+    color: var(--ink-soft);
+    margin-top: 1.5rem;
+    max-width: 52ch;
+  }
+  .maison-text p:not(.lede) {
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+    max-width: 52ch;
+  }
+
+  .maison-visual {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Faux ticket de caisse */
+  .ticket {
+    width: 280px;
+    padding: 1.75rem 1.5rem 1.5rem;
+    background: var(--ivory);
+    border: 1px solid var(--rule);
+    font-family: 'Courier New', monospace;
+    color: var(--ink);
+    position: relative;
+    box-shadow:
+      0 24px 40px -20px rgba(14, 26, 20, 0.25),
+      0 2px 6px rgba(14, 26, 20, 0.05);
+    transform: rotate(-2deg);
+  }
+  .ticket::before,
+  .ticket::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: radial-gradient(circle at 5px 5px, transparent 4.5px, var(--ivory) 5px);
+    background-size: 10px 10px;
+    background-repeat: repeat-x;
+  }
+  .ticket::before { top: -10px; background: radial-gradient(circle at 5px 10px, transparent 4.5px, var(--ivory) 5px); background-size: 10px 10px; background-repeat: repeat-x; }
+  .ticket::after { bottom: -10px; background: radial-gradient(circle at 5px 0px, transparent 4.5px, var(--ivory) 5px); background-size: 10px 10px; background-repeat: repeat-x; }
+
+  .ticket-head {
+    text-align: center;
+  }
+  .ticket-title {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--forest);
+  }
+  .ticket-sub {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  .ticket-rule {
+    border: 0;
+    border-top: 1px dashed var(--rule);
+    margin: 0.9rem 0;
+  }
+
+  .ticket-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+  }
+  .ticket-list li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+  .ticket-list li span {
+    color: var(--gold-deep);
+    font-weight: 700;
+  }
+  .ticket-list li em {
+    margin-left: auto;
+    font-style: normal;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .ticket-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .ticket-total strong {
+    font-size: 1.1rem;
+  }
+
+  .ticket-thanks {
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--rule);
+    text-align: center;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--matcha);
+    letter-spacing: 0.02em;
+  }
+
+  .piliers {
+    grid-column: 1 / -1;
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+
+  .pilier {
+    padding: 2.25rem 1.75rem 2.5rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--ivory);
+    transition: background var(--dur-normal) var(--ease-out-expo);
+  }
+  .pilier:nth-child(2) { background: var(--ivory-deep); }
+  .pilier:hover {
+    background: var(--forest);
+    color: var(--ivory);
+  }
+  .pilier:hover .pilier-tag {
+    color: var(--gold-vivid);
+  }
+  .pilier:hover p {
+    color: rgba(246, 241, 228, 0.85);
+  }
+
+  .pilier-tag {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 1rem;
+    transition: color var(--dur-normal) var(--ease-out-expo);
+  }
+
+  .pilier p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    transition: color var(--dur-normal) var(--ease-out-expo);
+  }
+
+  @media (max-width: 960px) {
+    .maison-inner { grid-template-columns: 1fr; }
+    .maison-visual { position: static; margin-top: 1rem; }
+    .piliers { grid-template-columns: 1fr; }
+  }
+</style>

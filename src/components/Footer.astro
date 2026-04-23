@@ -1,0 +1,142 @@
+---
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="26" fill="none" stroke="var(--gold-vivid)" stroke-width="1.5"/>
+        <text x="28" y="38" font-family="Fraunces, Georgia, serif" font-size="26" font-weight="700" text-anchor="middle" fill="var(--gold-vivid)">K</text>
+      </svg>
+      <div>
+        <p class="brand-name">KOMBO</p>
+        <p class="brand-sub">Cantine fraîcheur — Lyon, depuis 2025</p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Adresse</h4>
+      <p>327 rue André Philip<br />69003 Lyon</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ouvert</h4>
+      <p>Lundi — Vendredi<br />7 h 30 → 15 h 00</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>
+        <a href="tel:+33987110253">09 87 11 02 53</a><br />
+        <a href="https://www.google.com/maps/search/?api=1&query=327+rue+André+Philip+69003+Lyon" target="_blank" rel="noopener">Google Maps</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p class="copy">© {new Date().getFullYear()} KOMBO — Tous droits réservés</p>
+    <nav aria-label="Pied de page">
+      <a href="/mentions-legales/">Mentions légales</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--forest-deep);
+    color: var(--ivory);
+    padding-top: var(--space-lg);
+    padding-bottom: 2rem;
+    position: relative;
+  }
+  .site-footer::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-vivid), transparent);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(246, 241, 228, 0.12);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .brand-mark {
+    width: 2.8rem;
+    height: 2.8rem;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--gold-vivid);
+    margin-bottom: 0.15rem;
+  }
+  .brand-sub {
+    font-size: 0.8rem;
+    color: rgba(246, 241, 228, 0.55);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  .footer-col h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-vivid);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .footer-col p {
+    color: rgba(246, 241, 228, 0.78);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .footer-col a {
+    color: rgba(246, 241, 228, 0.9);
+    transition: color var(--dur-fast) var(--ease-out-expo);
+  }
+  .footer-col a:hover { color: var(--gold-vivid); }
+
+  .footer-bottom {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: rgba(246, 241, 228, 0.5);
+  }
+  .footer-bottom a {
+    color: rgba(246, 241, 228, 0.75);
+    transition: color var(--dur-fast) var(--ease-out-expo);
+  }
+  .footer-bottom a:hover { color: var(--gold-vivid); }
+
+  @media (max-width: 780px) {
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 460px) {
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+</style>

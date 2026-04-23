@@ -1,0 +1,394 @@
+---
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="shape shape-forest"></div>
+    <div class="shape shape-gold"></div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-meta reveal" data-delay="1">
+      <span class="eyebrow">327 rue André Philip · Part-Dieu · Lyon 3<sup>e</sup></span>
+    </div>
+
+    <h1 id="hero-title" class="hero-title">
+      <span class="line line-1 reveal" data-delay="1">Bols frais,</span>
+      <span class="line line-2 reveal" data-delay="2"><em>pains</em> garnis</span>
+      <span class="line line-3 reveal" data-delay="3">&amp; tartes</span>
+      <span class="line line-4 reveal" data-delay="4">maison<span class="dot-accent" aria-hidden="true"></span></span>
+    </h1>
+
+    <div class="hero-visual reveal" data-delay="2" aria-hidden="true">
+      <svg viewBox="0 0 360 360" class="bowl-svg">
+        <defs>
+          <radialGradient id="bowlGrad" cx="0.5" cy="0.4" r="0.6">
+            <stop offset="0" stop-color="#8cc25f"/>
+            <stop offset="0.55" stop-color="#4f8a4d"/>
+            <stop offset="1" stop-color="#0f3d2e"/>
+          </radialGradient>
+          <linearGradient id="goldRim" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#8f6a1e"/>
+            <stop offset="0.5" stop-color="#e4c56e"/>
+            <stop offset="1" stop-color="#8f6a1e"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Or halo orbit -->
+        <g class="orbit">
+          <circle cx="180" cy="180" r="162" fill="none" stroke="url(#goldRim)" stroke-width="1.2" stroke-dasharray="2 5" opacity="0.9"/>
+        </g>
+
+        <!-- Bowl back -->
+        <ellipse cx="180" cy="210" rx="135" ry="32" fill="#072018" opacity="0.35"/>
+
+        <!-- Bowl body -->
+        <path d="M48 170 Q180 260 312 170 L300 200 Q180 288 60 200 Z" fill="#f6f1e4" stroke="#0f3d2e" stroke-width="2"/>
+
+        <!-- Gold rim -->
+        <ellipse cx="180" cy="172" rx="132" ry="26" fill="none" stroke="url(#goldRim)" stroke-width="3"/>
+
+        <!-- Bowl content (salad) -->
+        <ellipse cx="180" cy="170" rx="126" ry="22" fill="url(#bowlGrad)"/>
+
+        <!-- Grain dots (avocado, grains, cherry tomatoes) -->
+        <g>
+          <circle cx="132" cy="164" r="8" fill="#e4c56e"/>
+          <circle cx="168" cy="158" r="10" fill="#c44a2f"/>
+          <circle cx="210" cy="166" r="9" fill="#e4c56e"/>
+          <circle cx="240" cy="160" r="7" fill="#8cc25f"/>
+          <circle cx="110" cy="170" r="6" fill="#c44a2f"/>
+          <circle cx="195" cy="172" r="6" fill="#f6f1e4"/>
+          <circle cx="148" cy="170" r="5" fill="#6aa84a"/>
+          <circle cx="225" cy="172" r="5" fill="#e4c56e"/>
+        </g>
+
+        <!-- Steam (for pâtes chaudes feel) -->
+        <g class="steam" stroke="#0f3d2e" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round">
+          <path d="M150 120 q-10 -20 0 -40 q10 -20 0 -40"/>
+          <path d="M180 110 q-10 -20 0 -40 q10 -20 0 -40"/>
+          <path d="M210 120 q-10 -20 0 -40 q10 -20 0 -40"/>
+        </g>
+
+        <!-- Leafy garnish -->
+        <path d="M260 148 q14 -8 28 2 q-14 6 -28 -2 Z" fill="#4f8a4d"/>
+        <path d="M80 148 q-14 -8 -28 2 q14 6 28 -2 Z" fill="#6aa84a"/>
+      </svg>
+    </div>
+
+    <p class="hero-lede reveal" data-delay="3">
+      Un passage rapide rue André Philip, un bol généreux, un vrai pain, une tartelette pour la route.
+      <em>Du frais, préparé à la minute</em>.
+    </p>
+
+    <div class="hero-cta reveal" data-delay="4">
+      <a href="#carte" class="btn btn-primary">
+        Voir la carte
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+      <a href="#compose" class="btn btn-ghost">Composer mon Kombo</a>
+    </div>
+
+    <aside class="hero-aside reveal" data-delay="4">
+      <div class="aside-row">
+        <span class="aside-k">Ouvert</span>
+        <span class="aside-v">Lun — Ven · 7 h 30 → 15 h</span>
+      </div>
+      <hr class="rule" />
+      <div class="aside-row">
+        <span class="aside-k">Téléphone</span>
+        <a class="aside-v aside-link" href="tel:+33987110253">09 87 11 02 53</a>
+      </div>
+      <hr class="rule" />
+      <div class="aside-row">
+        <span class="aside-k">Quartier</span>
+        <span class="aside-v">Part-Dieu · Sans-Souci</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Compose ton Kombo</span><span class="m-sep">◆</span>
+      <span>Saumon · Crevette · Poulet</span><span class="m-sep">◆</span>
+      <span>Salades fraîches</span><span class="m-sep">◆</span>
+      <span>Pains garnis</span><span class="m-sep">◆</span>
+      <span>Tartelettes maison</span><span class="m-sep">◆</span>
+      <span>Pâtes chaudes</span><span class="m-sep">◆</span>
+      <span>Compose ton Kombo</span><span class="m-sep">◆</span>
+      <span>Saumon · Crevette · Poulet</span><span class="m-sep">◆</span>
+      <span>Salades fraîches</span><span class="m-sep">◆</span>
+      <span>Pains garnis</span><span class="m-sep">◆</span>
+      <span>Tartelettes maison</span><span class="m-sep">◆</span>
+      <span>Pâtes chaudes</span><span class="m-sep">◆</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(8rem, 6rem + 6vw, 11rem);
+    padding-bottom: var(--space-section);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+  }
+  .shape-forest {
+    width: 620px;
+    height: 620px;
+    left: -160px;
+    top: 20%;
+    background: radial-gradient(circle at 30% 30%, rgba(106, 168, 74, 0.4), rgba(15, 61, 46, 0.15) 60%, transparent 75%);
+  }
+  .shape-gold {
+    width: 520px;
+    height: 520px;
+    right: -140px;
+    top: -120px;
+    background: radial-gradient(circle at 70% 30%, rgba(228, 197, 110, 0.5), rgba(200, 162, 74, 0.15) 60%, transparent 75%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    align-items: start;
+  }
+
+  .hero-meta {
+    grid-column: 1 / -1;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    grid-column: 1 / span 8;
+    display: flex;
+    flex-direction: column;
+    line-height: 0.86;
+  }
+
+  .line {
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+  }
+
+  .line-1 { color: var(--forest); font-weight: 400; }
+  .line-2 {
+    color: var(--gold-deep);
+    margin-left: clamp(2rem, 1rem + 5vw, 7rem);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .line-2 em {
+    font-style: italic;
+    color: var(--gold-deep);
+    background: linear-gradient(120deg, transparent 0 20%, rgba(228, 197, 110, 0.35) 20% 85%, transparent 85%);
+    padding: 0 0.15em;
+  }
+  .line-3 { color: var(--forest-deep); font-weight: 500; }
+  .line-4 {
+    color: var(--forest);
+    font-weight: 400;
+    margin-left: clamp(4rem, 2rem + 10vw, 13rem);
+    position: relative;
+  }
+  .dot-accent {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    background: var(--gold-vivid);
+    border: 2px solid var(--gold-deep);
+    border-radius: 50%;
+    margin-left: 0.25em;
+    transform: translateY(-0.15em);
+  }
+
+  .hero-visual {
+    grid-column: 9 / -1;
+    grid-row: 2 / span 2;
+    margin-top: clamp(-3rem, -1rem - 2vw, 0rem);
+    align-self: start;
+  }
+  .bowl-svg { width: 100%; height: auto; max-width: 420px; margin-left: auto; }
+  .orbit {
+    transform-origin: 180px 180px;
+    animation: rotate 42s linear infinite;
+  }
+  .steam {
+    transform-origin: center bottom;
+    animation: sway 6s ease-in-out infinite;
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: translateY(0) scaleY(1); opacity: 0.45; }
+    50% { transform: translateY(-4px) scaleY(1.05); opacity: 0.6; }
+  }
+
+  .hero-lede {
+    grid-column: 1 / span 7;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    margin-top: clamp(2rem, 1rem + 2vw, 3rem);
+  }
+  .hero-lede em {
+    font-style: italic;
+    color: var(--forest);
+  }
+
+  .hero-cta {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.75rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+    transition:
+      background var(--dur-fast) var(--ease-out-expo),
+      color var(--dur-fast) var(--ease-out-expo),
+      transform var(--dur-fast) var(--ease-out-expo),
+      border-color var(--dur-fast) var(--ease-out-expo);
+  }
+  .btn-primary { background: var(--forest); color: var(--gold-vivid); }
+  .btn-primary:hover {
+    background: var(--gold-vivid);
+    color: var(--forest-deep);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    border-color: var(--forest);
+    color: var(--forest);
+  }
+  .btn-ghost:hover {
+    background: var(--forest);
+    color: var(--gold-vivid);
+    transform: translateY(-2px);
+  }
+
+  .hero-aside {
+    grid-column: 9 / -1;
+    grid-row: 4;
+    margin-top: 2rem;
+    padding: 1.4rem 1.5rem;
+    background: var(--forest);
+    color: var(--ivory);
+    border-radius: 4px;
+    font-size: var(--text-sm);
+    box-shadow: 0 16px 36px -20px rgba(7, 32, 24, 0.55);
+    position: relative;
+  }
+  .hero-aside::before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-vivid), transparent);
+  }
+  .hero-aside .rule { background: rgba(246, 241, 228, 0.15); }
+  .aside-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+  }
+  .aside-k {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-vivid);
+    font-weight: 500;
+  }
+  .aside-v {
+    font-family: 'Fraunces', serif;
+    color: var(--ivory);
+    text-align: right;
+  }
+  .aside-link {
+    transition: color var(--dur-fast) var(--ease-out-expo);
+  }
+  .aside-link:hover {
+    color: var(--gold-vivid);
+  }
+
+  /* Bandeau défilant */
+  .marquee {
+    margin-top: var(--space-xl);
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--forest);
+    color: var(--gold-vivid);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    gap: 2.2rem;
+    animation: marquee 42s linear infinite;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--text-lg);
+    color: var(--ivory);
+  }
+  .marquee-track .m-sep {
+    color: var(--gold-vivid);
+    font-style: normal;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 960px) {
+    .hero-title, .hero-lede, .hero-cta { grid-column: 1 / -1; }
+    .hero-visual {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-top: 1rem;
+      margin-inline: auto;
+      max-width: 360px;
+    }
+    .hero-aside { grid-column: 1 / -1; grid-row: auto; }
+    .line-2 { margin-left: 1.5rem; }
+    .line-4 { margin-left: 3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit, .steam { animation: none; }
+    .marquee-track { animation: none; }
+  }
+</style>

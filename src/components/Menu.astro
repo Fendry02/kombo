@@ -1,0 +1,329 @@
+---
+const categories = [
+  {
+    id: 'incontournables',
+    tag: '01',
+    titre: 'Les Incontournables',
+    sous: 'Signatures de la maison',
+    desc: "Nos bols fétiches, taillés pour combler une faim de midi pressé sans sacrifier ni la fraîcheur ni le plaisir.",
+    items: [
+      { nom: 'Kombo Saumon', detail: 'saumon fumé, avocat, quinoa, graines, vinaigrette miso', prix: '12,90' },
+      { nom: 'Kombo Poulet', detail: 'poulet rôti, riz complet, légumes rôtis, sauce tahini', prix: '11,90' },
+      { nom: 'Kombo Veggie', detail: 'falafels maison, houmous, patate douce, grenade', prix: '10,90' },
+      { nom: 'Kombo Crevette', detail: 'crevettes marinées, mangue, concombre, cacahuètes, sésame', prix: '12,50' },
+    ],
+  },
+  {
+    id: 'salades',
+    tag: '02',
+    titre: 'Fraîcheur · Salades',
+    sous: 'Vertes, croquantes, généreuses',
+    desc: "Des bases sélectionnées chaque matin, des toppings travaillés à la maison, des sauces pensées pour ne jamais noyer le goût.",
+    items: [
+      { nom: 'César Revisitée', detail: 'poulet grillé, parmesan, copeaux, sauce légère', prix: '11,50' },
+      { nom: 'Italienne', detail: 'mozzarella, tomates anciennes, basilic, pesto maison', prix: '10,90' },
+      { nom: 'Detox', detail: 'chou kale, quinoa, pomme, avocat, graines germées', prix: '11,50' },
+      { nom: 'Gourmande', detail: 'chèvre rôti, miel, noix, figue, roquette', prix: '11,90' },
+    ],
+  },
+  {
+    id: 'pains',
+    tag: '03',
+    titre: 'Pains & Gourmandises',
+    sous: 'Baguettes, focaccia, pâtes chaudes',
+    desc: "Le pain vient d'un artisan du quartier, les garnitures sortent de notre cuisine. Pour ceux qui veulent manger debout, sans rien lâcher.",
+    items: [
+      { nom: 'Baguette Saumon-Avocat', detail: 'saumon fumé, avocat écrasé, pickles d\'oignon', prix: '8,50' },
+      { nom: 'Focaccia Poulet-Pesto', detail: 'poulet mariné, pesto, tomates séchées, roquette', prix: '8,90' },
+      { nom: 'Pâtes Carbonara', detail: 'pâtes fraîches, lardons fumés, crème, pecorino', prix: '9,50' },
+      { nom: 'Pâtes Pesto', detail: 'pâtes fraîches, pesto basilic maison, pignons, parmesan', prix: '9,50' },
+    ],
+  },
+  {
+    id: 'tartes',
+    tag: '04',
+    titre: 'Tartelettes',
+    sous: 'Douces & salées · 3,50 €',
+    desc: "Pâte sablée, garnissage du jour. Un seul prix, plusieurs humeurs — à glisser dans le sac pour plus tard.",
+    items: [
+      { nom: 'Citron Meringuée', detail: 'citron de Menton, meringue italienne flambée', prix: '3,50' },
+      { nom: 'Chocolat Noisette', detail: 'ganache 70%, praliné croustillant, éclats de noisette', prix: '3,50' },
+      { nom: 'Fruits Rouges', detail: 'crème d\'amande, framboises, myrtilles fraîches', prix: '3,50' },
+      { nom: 'Chèvre-Figue', detail: 'chèvre frais, figues rôties, miel de thym', prix: '3,50' },
+    ],
+  },
+];
+---
+
+<section class="menu" id="carte" aria-labelledby="menu-title">
+  <div class="wrap menu-head">
+    <span class="eyebrow reveal">La carte du jour</span>
+    <h2 id="menu-title" class="reveal" data-delay="1">
+      Quatre rayons, <em>une seule envie</em>&nbsp;: bien manger, vite.
+    </h2>
+    <p class="menu-intro reveal" data-delay="2">
+      La carte change avec les saisons et l'humeur du chef. Voici ce qu'on sert en ce moment —
+      et ce que vous trouverez griffonné sur l'ardoise à l'entrée.
+    </p>
+  </div>
+
+  <div class="wrap menu-tabs reveal" data-delay="2">
+    {categories.map((c, i) => (
+      <a href={`#${c.id}`} class:list={['tab', i === 0 && 'tab-active']} data-tab={c.id}>
+        <span class="tab-n">{c.tag}</span>
+        <span class="tab-t">{c.titre}</span>
+      </a>
+    ))}
+  </div>
+
+  <div class="wrap menu-stack">
+    {categories.map((c, i) => (
+      <article class="cat" id={c.id}>
+        <header class="cat-head reveal" data-delay="1">
+          <div class="cat-meta">
+            <span class="cat-num">— {c.tag}</span>
+            <span class="cat-sous">{c.sous}</span>
+          </div>
+          <h3 class="cat-titre">{c.titre}</h3>
+          <p class="cat-desc">{c.desc}</p>
+        </header>
+
+        <ol class="cat-list" role="list">
+          {c.items.map((it, j) => (
+            <li class="item reveal" data-delay={(j % 4) + 1}>
+              <div class="item-main">
+                <h4 class="item-nom">{it.nom}</h4>
+                <p class="item-detail">{it.detail}</p>
+              </div>
+              <div class="item-price">
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">{it.prix}&nbsp;€</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  // Tab highlight based on scroll
+  const tabs = document.querySelectorAll('.tab');
+  const cats = document.querySelectorAll('.cat');
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          tabs.forEach((t) => t.classList.remove('tab-active'));
+          const id = entry.target.id;
+          const active = document.querySelector(`.tab[data-tab="${id}"]`);
+          active?.classList.add('tab-active');
+        }
+      });
+    },
+    { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+  );
+  cats.forEach((c) => obs.observe(c));
+</script>
+
+<style>
+  .menu {
+    padding-block: var(--space-section);
+    position: relative;
+  }
+
+  .menu-head {
+    max-width: 920px;
+    margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .menu-head h2 {
+    margin-top: 1rem;
+    font-weight: 300;
+  }
+  .menu-head h2 em {
+    font-style: italic;
+    color: var(--gold-deep);
+    background: linear-gradient(120deg, transparent 0 10%, rgba(228, 197, 110, 0.3) 10% 92%, transparent 92%);
+    padding: 0 0.15em;
+  }
+
+  .menu-intro {
+    margin-top: 1.5rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: var(--text-lg);
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  /* Tabs sticky */
+  .menu-tabs {
+    position: sticky;
+    top: 72px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.75rem var(--gutter);
+    margin-bottom: 3rem;
+    background: rgba(251, 247, 236, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    max-width: none;
+  }
+
+  .tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: transparent;
+    color: var(--ink);
+    transition: all var(--dur-fast) var(--ease-out-expo);
+  }
+  .tab-n {
+    font-family: 'Fraunces', serif;
+    font-size: 0.7rem;
+    color: var(--gold-deep);
+    letter-spacing: 0.08em;
+  }
+  .tab:hover {
+    border-color: var(--forest);
+    color: var(--forest);
+  }
+  .tab-active {
+    background: var(--forest);
+    color: var(--gold-vivid);
+    border-color: var(--forest);
+  }
+  .tab-active .tab-n {
+    color: var(--gold-vivid);
+  }
+
+  .menu-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(4rem, 3rem + 3vw, 7rem);
+  }
+
+  .cat {
+    scroll-margin-top: 140px;
+  }
+
+  .cat-head {
+    max-width: 780px;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cat-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .cat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 0.8rem;
+    color: var(--gold-deep);
+    letter-spacing: 0.1em;
+  }
+  .cat-sous {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--matcha);
+  }
+
+  .cat-titre {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem);
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .cat-desc {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: var(--text-lg);
+    color: var(--ink-soft);
+    max-width: 55ch;
+  }
+
+  .cat-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 clamp(2rem, 1rem + 3vw, 5rem);
+  }
+
+  .item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .item:hover .item-nom {
+    color: var(--gold-deep);
+  }
+
+  .item-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-nom {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    transition: color var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .item-detail {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    max-width: 42ch;
+    line-height: 1.5;
+  }
+
+  .item-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .price-dots {
+    display: none;
+  }
+  .price-val {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--forest);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 780px) {
+    .cat-list { grid-template-columns: 1fr; gap: 0; }
+    .menu-tabs { top: 64px; overflow-x: auto; flex-wrap: nowrap; }
+    .tab { flex-shrink: 0; }
+  }
+</style>

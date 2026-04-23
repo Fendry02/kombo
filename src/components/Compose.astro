@@ -1,0 +1,285 @@
+---
+const steps = [
+  {
+    n: '01',
+    titre: 'La base',
+    choix: ['Riz complet', 'Quinoa', 'Pâtes fraîches', 'Boulgour', 'Salade mix'],
+    couleur: 'forest',
+  },
+  {
+    n: '02',
+    titre: 'La protéine',
+    choix: ['Saumon mariné', 'Poulet rôti', 'Crevettes', 'Falafels', 'Tofu teriyaki'],
+    couleur: 'gold',
+  },
+  {
+    n: '03',
+    titre: 'Les toppings',
+    choix: ['Avocat', 'Mangue', 'Concombre', 'Graines germées', 'Grenade', 'Oeuf mollet'],
+    couleur: 'matcha',
+  },
+  {
+    n: '04',
+    titre: 'La sauce',
+    choix: ['Miso gingembre', 'Tahini citron', 'Pesto maison', 'Sauce piquante', 'Vinaigrette miel'],
+    couleur: 'gold',
+  },
+];
+---
+
+<section class="compose" id="compose" aria-labelledby="compose-title">
+  <div class="wrap compose-head">
+    <span class="eyebrow reveal">Compose ton Kombo</span>
+    <h2 id="compose-title" class="reveal" data-delay="1">
+      Ton bol, <em>ton rythme</em>.
+    </h2>
+    <p class="compose-intro reveal" data-delay="2">
+      Quatre étapes, une centaine de combinaisons possibles.
+      <strong>10,90&nbsp;€</strong> le bol, <strong>12,90&nbsp;€</strong> en formule boisson + tartelette.
+    </p>
+  </div>
+
+  <div class="wrap steps-grid">
+    {steps.map((s, i) => (
+      <article class:list={['step', `step-${s.couleur}`, 'reveal']} data-delay={(i % 4) + 1}>
+        <header class="step-head">
+          <span class="step-n">{s.n}</span>
+          <span class="step-sep" aria-hidden="true">◆</span>
+          <h3 class="step-titre">{s.titre}</h3>
+        </header>
+        <ul class="step-choix" role="list">
+          {s.choix.map((c) => (
+            <li>
+              <span class="dot" aria-hidden="true"></span>
+              <span>{c}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <div class="wrap compose-foot reveal" data-delay="3">
+    <p class="foot-note">
+      <span aria-hidden="true">★</span>
+      La carte évolue avec le marché — chaque semaine, une nouvelle protéine, un topping de saison, une sauce inédite.
+    </p>
+    <a href="#visite" class="btn-solid">
+      Venir composer le mien
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .compose {
+    padding-block: var(--space-section);
+    background: var(--forest);
+    color: var(--ivory);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .compose::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(at 10% 10%, rgba(228, 197, 110, 0.12) 0, transparent 35%),
+      radial-gradient(at 90% 90%, rgba(106, 168, 74, 0.12) 0, transparent 40%);
+  }
+
+  .compose-head {
+    max-width: 880px;
+    margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+    position: relative;
+  }
+
+  .compose .eyebrow {
+    color: var(--gold-vivid);
+  }
+  .compose .eyebrow::before {
+    background: var(--gold-vivid);
+  }
+
+  .compose-head h2 {
+    color: var(--ivory);
+    margin-top: 1rem;
+    font-weight: 300;
+  }
+  .compose-head h2 em {
+    color: var(--gold-vivid);
+    font-style: italic;
+  }
+
+  .compose-intro {
+    margin-top: 1.5rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: var(--text-lg);
+    color: rgba(246, 241, 228, 0.85);
+    max-width: 58ch;
+  }
+  .compose-intro strong {
+    font-style: normal;
+    color: var(--gold-vivid);
+    font-weight: 500;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    position: relative;
+  }
+
+  .step {
+    padding: 1.75rem 1.5rem 2rem;
+    background: rgba(246, 241, 228, 0.04);
+    border: 1px solid rgba(246, 241, 228, 0.12);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--dur-normal) var(--ease-out-expo),
+                background var(--dur-normal) var(--ease-out-expo),
+                border-color var(--dur-normal) var(--ease-out-expo);
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gold-vivid);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--dur-normal) var(--ease-out-expo);
+  }
+  .step:hover {
+    background: rgba(246, 241, 228, 0.08);
+    border-color: rgba(228, 197, 110, 0.4);
+    transform: translateY(-3px);
+  }
+  .step:hover::before {
+    transform: scaleY(1);
+  }
+
+  .step-gold::before { background: var(--gold-vivid); }
+  .step-matcha::before { background: var(--matcha-vivid); }
+  .step-forest::before { background: var(--ivory); }
+
+  .step-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(246, 241, 228, 0.12);
+  }
+
+  .step-n {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--gold-vivid);
+    letter-spacing: 0.06em;
+  }
+
+  .step-sep {
+    color: var(--gold-vivid);
+    font-size: 0.6rem;
+    opacity: 0.8;
+  }
+
+  .step-titre {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ivory);
+    line-height: 1;
+  }
+
+  .step-choix {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .step-choix li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.92rem;
+    color: rgba(246, 241, 228, 0.85);
+  }
+
+  .step-choix .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold-vivid);
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  .compose-foot {
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(246, 241, 228, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .foot-note {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: var(--text-base);
+    color: rgba(246, 241, 228, 0.75);
+    max-width: 52ch;
+    line-height: 1.5;
+  }
+  .foot-note span {
+    color: var(--gold-vivid);
+    margin-right: 0.4rem;
+    font-style: normal;
+  }
+
+  .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.75rem;
+    background: var(--gold-vivid);
+    color: var(--forest-deep);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition:
+      background var(--dur-fast) var(--ease-out-expo),
+      color var(--dur-fast) var(--ease-out-expo),
+      transform var(--dur-fast) var(--ease-out-expo);
+    flex-shrink: 0;
+  }
+  .btn-solid:hover {
+    background: var(--ivory);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 960px) {
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+</style>

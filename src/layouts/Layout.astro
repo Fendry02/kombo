@@ -1,0 +1,100 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'KOMBO — Bols, salades & tartes fraîches · Rue André Philip, Lyon 3e',
+  description = "Cantine fraîcheur à deux pas de la Part-Dieu. Compose ton KOMBO : bowls sur-mesure, salades, pains garnis, tartelettes maison. 327 rue André Philip, Lyon 3e.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f3d2e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kombo-lyon.fr" />
+    <meta property="og:site_name" content="KOMBO" />
+
+    <title>{title}</title>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Restaurant',
+      name: 'KOMBO',
+      description: "Cantine fraîcheur à deux pas de la Part-Dieu. Bowls sur-mesure, salades fraîches, pains garnis, tartelettes maison.",
+      servesCuisine: ['Healthy', 'Française', 'Snacking'],
+      url: 'https://kombo-lyon.fr',
+      telephone: '+33987110253',
+      priceRange: '€',
+      image: 'https://kombo-lyon.fr/favicon.svg',
+      logo: 'https://kombo-lyon.fr/favicon.svg',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '327 rue André Philip',
+        addressLocality: 'Lyon',
+        postalCode: '69003',
+        addressRegion: 'Auvergne-Rhône-Alpes',
+        addressCountry: 'FR',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 45.7530513,
+        longitude: 4.8522118,
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '07:30',
+          closes: '15:00',
+        },
+      ],
+      sameAs: [
+        'https://www.google.com/maps/place/KOMBO/@45.7530513,4.8522118,19z',
+      ],
+    })} />
+  </head>
+  <body>
+    <a href="#contenu" class="skip">Aller au contenu</a>
+    <slot />
+    <script>
+      import '../scripts/reveal.ts';
+    </script>
+    <style>
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0.5rem;
+        z-index: 1000;
+        padding: 0.5rem 1rem;
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      .skip:focus {
+        left: 0.5rem;
+      }
+    </style>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>
